@@ -21,5 +21,19 @@ return {
       end,
     },
   },
-  { "LazyVim/LazyVim", opts = { colorscheme = "kanagawa" } },
+  {
+    "thesimonho/kanagawa-paper",
+    branch = "neovim",
+    opts = {
+      overrides = function(colors)
+        local theme = colors.theme
+        return {
+          SnacksPicker = { bg = theme.ui.bg },
+          GitConflictAncestor = { bg = theme.diff.delete_light, bold = true },
+          GitConflictAncestorLabel = { bg = theme.ui.bg_p2 },
+        }
+      end,
+    },
+  },
+  { "LazyVim/LazyVim", opts = { colorscheme = "kanagawa-auto" } },
 }

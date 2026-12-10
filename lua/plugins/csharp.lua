@@ -15,6 +15,28 @@ return {
       },
       auto_bootstrap_namespace = true,
     },
+    config = function(_, opts)
+      require("easy-dotnet").setup(opts)
+      -- easy-dotnet re-applies hardcoded dark colors on every ColorScheme event
+      local function use_light_peek_colors()
+        if vim.o.background ~= "light" then
+          return
+        end
+        local links = {
+          EasyDotnetPeekMain = "Normal",
+          EasyDotnetPeekSideBar = "NormalFloat",
+          EasyDotnetPeekWinBar = "NormalFloat",
+          EasyDotnetPeekTitle = "FloatTitle",
+          EasyDotnetPeekHint = "Comment",
+          EasyDotnetPeekListActive = "Visual",
+        }
+        for group, link in pairs(links) do
+          vim.api.nvim_set_hl(0, group, { link = link })
+        end
+      end
+      use_light_peek_colors()
+      vim.api.nvim_create_autocmd("ColorScheme", { callback = use_light_peek_colors })
+    end,
     keys = {
       {
         "<leader>cnr",
