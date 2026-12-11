@@ -6,6 +6,7 @@ local opt = vim.opt
 
 vim.g.lazyvim_php_lsp = "intelephense" -- WordPress stubs support (default: phpactor)
 vim.g.lazyvim_python_lsp = "basedpyright"
+vim.g.ai_cmp = false -- inline AI suggestions instead of completion menu entries
 
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
